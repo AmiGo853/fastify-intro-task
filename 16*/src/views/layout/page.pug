@@ -1,0 +1,13 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Посты
+  body
+    main.container
+      if flash
+        each messages, type in flash
+          each message in messages
+            p.alert(class="alert-" + type role="status")= message
+      block content

@@ -13,7 +13,12 @@ export default async () => {
   app.get("/", (req, res) => res.view("src/views/index"));
 
   // BEGIN (write your solution here)
-
+  app.get("/users", (req, res) => {
+    const term = typeof req.query.term === "string" ? req.query.term : "";
+    const search = term.toLowerCase();
+    const matches = users.filter(({ username }) => username.toLowerCase().includes(search));
+    return res.view("src/views/users/index", { users: matches, term });
+  });
   // END
 
   app.get("/users/:id", (req, res) => {

@@ -1,0 +1,15 @@
+extends ../layout/page.pug
+
+block content
+  h1 Пользователи
+  table
+    thead
+      tr
+        th(scope="col") Имя
+        th(scope="col") Email
+    tbody
+      each user in users
+        tr
+          td
+            a(href="/users/" + user.id)= user.username
+          td= user.email

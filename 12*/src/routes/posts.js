@@ -47,6 +47,42 @@ export default (app) => {
   });
 
   // BEGIN (write your solution here)
+  app.get("/posts/new", (req, res) => {
+    return res.view("src/views/posts/new", {
+      post: {},
+      errors: [],
+    });
+  });
 
+  app.post("/posts/:id", (req, res) => {
+    const post = posts.find(({ id }) => id === req.params.id);
+    if (!post) {
+      return res.code(404).send("Post not found");
+    }
+
+    const { title, body } = req.body ?? {};
+    const updatedPost = {
+      title: typeof title === "string" ? title : "",
+      body: typeof body === "string" ? body : "",
+    };
+
+    const errors = [];
+    if (!updatedPost.title.trim()) {
+      errors.push("Укажите название поста");
+    }
+    if (!updatedPost.body.trim()) {
+      errors.push("Введите текст поста");
+    }
+
+    if (errors.length > 0) {
+      return res.code(422).view("src/views/posts/edit", {
+        post: { ...updatedPost, id: post.id },
+        errors,
+      });
+    }
+
+    Object.assign(post, updatedPost);
+    return res.redirect("/posts");
+  });
   // END
 };

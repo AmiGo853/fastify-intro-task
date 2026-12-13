@@ -1,0 +1,16 @@
+extends ../layout/page.pug
+
+block content
+  h1 Создание статьи
+  if errors.length
+    ul(role="alert")
+      each error in errors
+        li= error
+  form(action="/articles" method="post")
+    div
+      label Название
+        input(type="text" name="title" value=article.title)
+    div
+      label Текст
+        textarea(name="text")= article.text
+    input(type="submit" value="Создать")

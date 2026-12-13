@@ -1,0 +1,15 @@
+extends ../layout/page.pug
+
+block content
+  h1 Вход
+  if error
+    p(role="alert")= error
+  form(action="/sessions" method="post")
+    div
+      label Имя пользователя
+        input(type="text" name="username" value=username)
+    div
+      label Пароль
+        input(type="password" name="password")
+    div
+      input(type="submit" value="Войти")

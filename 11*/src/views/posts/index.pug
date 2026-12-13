@@ -1,0 +1,15 @@
+extends ../layout/page.pug
+
+block content
+  h1 Посты
+  ul
+    each post in posts
+      li
+        a(href="/posts/" + post.id)= post.title
+  nav(aria-label="Страницы постов")
+    if previousPage
+      p
+        a(href="/posts?page=" + previousPage) Предыдущая страница
+    if nextPage
+      p
+        a(href="/posts?page=" + nextPage) Следующая страница

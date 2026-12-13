@@ -1,0 +1,10 @@
+extends layout/page.pug
+
+block content
+  if username
+    h1= "Добро пожаловать, " + username
+    form(action="/sessions/delete" method="post")
+      button(type="submit") Выйти
+  else
+    h1 Добро пожаловать, гость
+    a(href="/sessions/new") Войти

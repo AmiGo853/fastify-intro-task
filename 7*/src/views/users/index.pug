@@ -1,0 +1,13 @@
+extends ../layout/page.pug
+
+block content
+  form(action="/users" method="get")
+    label(for="term") Имя пользователя
+    input#term(type="search" name="term" value=term)
+    button(type="submit") Найти
+  if users.length
+    ul
+      each user in users
+        li
+          a(href="/users/" + user.id)= user.username
+          |  — #{user.email}
